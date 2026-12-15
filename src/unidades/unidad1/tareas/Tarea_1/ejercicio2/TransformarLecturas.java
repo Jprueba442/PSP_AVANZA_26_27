@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
 
 
 public class TransformarLecturas {
@@ -14,9 +15,9 @@ public class TransformarLecturas {
 		String ficheroEntrada = args[0];
 		String ficheroSalida = args[1];
 
-		BufferedReader lector = new BufferedReader(new FileReader(ficheroEntrada));     //creo lector
-		BufferedWriter escritor = new BufferedWriter(new FileWriter(ficheroSalida));
-		String linea = lector.readLine();
+		BufferedReader lector = new BufferedReader(new FileReader(ficheroEntrada, StandardCharsets.UTF_16));     //creo lector
+		BufferedWriter escritor = new BufferedWriter(new FileWriter(ficheroSalida, StandardCharsets.UTF_16));
+		String linea = lector.readLine(); //lee la cabecera
 		
 		float umbral = 30.0f;   //umbral por defecto
 		
